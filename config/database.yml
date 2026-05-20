@@ -1,0 +1,32 @@
+# database.yml
+# Configuration de la base de données selon l'environnement Rails.
+# - development et test : SQLite3 (simple, pas besoin d'installer PostgreSQL en local)
+# - production (Heroku) : PostgreSQL via la variable d'environnement DATABASE_URL
+#   fournie automatiquement par l'add-on Heroku Postgres.
+
+default: &default
+  # Adaptateur SQLite3 pour les environnements locaux.
+  adapter: sqlite3
+  # Encode les données en UTF-8 pour supporter les caractères accentués.
+  encoding: unicode
+  # Active le mode WAL pour de meilleures performances en lecture concurrente.
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+development:
+  <<: *default
+  # Chemin du fichier SQLite en développement.
+  database: db/development.sqlite3
+
+test:
+  <<: *default
+  # Fichier SQLite séparé pour les tests (réinitialisé à chaque suite de tests).
+  database: db/test.sqlite3
+
+production:
+  # En production (Heroku), on utilise PostgreSQL.
+  # Heroku injecte automatiquement DATABASE_URL dans l'environnement.
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  # La variable DATABASE_URL est définie automatiquement par l'add-on Heroku Postgres.
+  url: <%= ENV['DATABASE_URL'] %>

@@ -1,0 +1,98 @@
+<%# application.html.erb %>
+<%# Layout principal de l'application : chargé pour chaque page. %>
+<%# Contient l'en-tête HTML, les balises de chargement des assets (CSS/JS), %>
+<%# la barre de navigation et le contenu de la vue courante. %>
+
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <%# Encodage UTF-8 pour supporter les caractères accentués. %>
+    <meta charset="UTF-8">
+
+    <%# Viewport responsive : adapte l'affichage aux mobiles. %>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <%# Titre de l'onglet du navigateur, défini par chaque vue via yield(:title). %>
+    <title><%= yield(:title) || "TodoList App" %></title>
+
+    <%# Charge toutes les feuilles de style compilées par l'asset pipeline Rails. %>
+    <%= stylesheet_link_tag 'application', media: 'all' %>
+
+    <%# Charge tous les fichiers JavaScript (jQuery inclus via application.js). %>
+    <%# data-turbolinks-track: false désactive Turbolinks pour éviter les conflits avec jQuery. %>
+    <%= javascript_include_tag 'application' %>
+
+    <%# Token CSRF pour la sécurité des formulaires Rails (protection contre les attaques CSRF). %>
+    <%= csrf_meta_tags %>
+  </head>
+
+  <body>
+
+    <%# --- Barre de navigation --- %>
+    <nav>
+      <%# Lien vers la page d'accueil avec le nom de l'application. %>
+      <%= link_to "TodoList App", root_path, class: "nav-brand" %>
+
+      <%# Zone utilisateur : avatar + dropdown d'authentification. %>
+      <div class="nav-user">
+
+        <%# Bouton avatar cliquable : déclenche l'ouverture du dropdown via dropdown.js. %>
+        <button id="avatar-trigger" title="Mon compte">&#128100;</button>
+
+        <%# Menu dropdown caché par défaut. Visible après clic sur l'avatar. %>
+        <div id="dropdown-menu">
+
+          <% if user_signed_in? %>
+            <%# Lien de déconnexion (méthode HTTP DELETE via data-method de jquery_ujs). %>
+            <%= link_to "Déconnexion", destroy_user_session_path, method: :delete %>
+
+          <% else %>
+            <%# Lien d'ouverture de la modale Login ; href="#" car l'action est gérée par JS. %>
+            <%= link_to "Connexion", "#", id: "open-login" %>
+
+            <%# Lien d'ouverture de la modale Sign Up. %>
+            <%= link_to "Inscription", "#", id: "open-signup" %>
+          <% end %>
+        </div>
+      </div>
+    </nav>
+
+    <%# --- Modales d'authentification (Devise) --- %>
+    <%# Overlay sombre qui couvre la page derrière la modale. %>
+    <div id="modal-overlay"></div>
+
+    <%# Boîte de dialogue modale contenant les formulaires Login et Sign Up. %>
+    <div id="modal-box">
+
+      <%# En-tête de la modale : onglets de navigation et bouton de fermeture. %>
+      <div class="modal-header">
+        <div class="modal-tabs">
+          <%# Onglet Login dans la modale. %>
+          <button id="tab-login" class="modal-tab-btn active">Connexion</button>
+
+          <%# Onglet Sign Up dans la modale. %>
+          <button id="tab-signup" class="modal-tab-btn">Inscription</button>
+        </div>
+
+        <%# Bouton de fermeture de la modale (affiche le symbole ×). %>
+        <button id="modal-close">&times;</button>
+      </div>
+
+      <%# Contenu du formulaire de connexion (sessions/new de Devise). %>
+      <div id="modal-content-login" class="modal-tab-content">
+        <%= render "devise/sessions/new" %>
+      </div>
+
+      <%# Contenu du formulaire d'inscription (registrations/new de Devise). %>
+      <div id="modal-content-signup" class="modal-tab-content">
+        <%= render "devise/registrations/new" %>
+      </div>
+    </div>
+
+    <%# --- Contenu principal de la vue courante --- %>
+    <div class="main-container">
+      <%= yield %>
+    </div>
+
+  </body>
+</html>

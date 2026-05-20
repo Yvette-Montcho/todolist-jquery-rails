@@ -1,0 +1,23 @@
+<%# _new.html.erb (sessions) %>
+<%# Partial du formulaire de connexion Devise, rendu dans la modale Login. %>
+<%# Ce partial utilise la variable `resource` et `resource_name` rendues accessibles %>
+<%# via les helpers définis dans ApplicationController. %>
+
+<%# Formulaire de connexion Devise pour la ressource User. %>
+<%= form_for(resource, as: resource_name,
+             url: session_path(resource_name),
+             html: { id: "login-form" }) do |f| %>
+
+  <%# Champ e-mail avec label descriptif. %>
+  <%= f.label :email, "Adresse e-mail" %>
+  <%= f.email_field :email, autofocus: true, autocomplete: "email",
+                    placeholder: "votre@email.com" %>
+
+  <%# Champ mot de passe avec label. %>
+  <%= f.label :password, "Mot de passe" %>
+  <%= f.password_field :password, autocomplete: "current-password",
+                       placeholder: "••••••••" %>
+
+  <%# Bouton de soumission du formulaire de connexion. %>
+  <%= f.submit "Se connecter" %>
+<% end %>

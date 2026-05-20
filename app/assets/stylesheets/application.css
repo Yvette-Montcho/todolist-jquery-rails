@@ -1,0 +1,9 @@
+/*
+ * application.css
+ * Feuille de style principale chargée par le layout application.html.erb.
+ * Les directives Sprockets ci-dessous incluent automatiquement tous les
+ * fichiers CSS du dossier app/assets/stylesheets.
+ *
+ *= require_tree .
+ *= require_self
+ */

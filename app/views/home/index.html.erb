@@ -1,0 +1,83 @@
+<%# index.html.erb %>
+<%# Vue principale (page d'accueil) de l'application TodoList. %>
+<%# Contient : le carousel d'images, le système de tabulation des listes, %>
+<%# et les items de tâches associés à chaque liste. %>
+
+<%# Définit le titre de l'onglet navigateur pour cette page. %>
+<% content_for :title, "Accueil – TodoList App" %>
+
+<%# ============================================================ %>
+<%#  SECTION 1 : CAROUSEL D'IMAGES                              %>
+<%# ============================================================ %>
+<div class="carousel-wrapper">
+
+  <%# Bouton flèche gauche pour afficher la slide précédente. %>
+  <button id="carousel-prev" class="carousel-arrow">&#10094;</button>
+
+  <%# Première slide : image robot 1 (chemin relatif depuis public/images). %>
+  <div class="carousel-slide">
+    <img src="/images/robot1.jpg" alt="Robot 1 – TodoList illustration">
+  </div>
+
+  <%# Deuxième slide : image robot 2. %>
+  <div class="carousel-slide">
+    <img src="/images/robot2.jpg" alt="Robot 2 – TodoList illustration">
+  </div>
+
+  <%# Troisième slide : image robot 3. %>
+  <div class="carousel-slide">
+    <img src="/images/robot3.jpg" alt="Robot 3 – TodoList illustration">
+  </div>
+
+  <%# Bouton flèche droite pour afficher la slide suivante. %>
+  <button id="carousel-next" class="carousel-arrow">&#10095;</button>
+
+  <%# Conteneur des points indicateurs, généré dynamiquement par carousel.js. %>
+  <div id="carousel-dots"></div>
+</div>
+
+<%# ============================================================ %>
+<%#  SECTION 2 : TABULATION DES LISTES                         %>
+<%# ============================================================ %>
+
+<%# Titre de section. %>
+<h1 style="margin-bottom: 1rem; color: #2c3e50;">Mes listes de tâches</h1>
+
+<%# Barre d'onglets : un onglet par liste. %>
+<%# data-target : identifiant du bloc de contenu à afficher quand on clique. %>
+<div class="tabs-nav">
+  <% @lists.each_with_index do |list, index| %>
+    <%# Lien d'onglet : href="#" car la navigation est gérée par tabulation.js. %>
+    <%# data-target pointe vers l'id du bloc tab-content correspondant. %>
+    <a href="#"
+       class="tab-link <%= 'active' if index == 0 %>"
+       data-target="list-<%= list.id %>">
+      <%= list.name %>
+    </a>
+  <% end %>
+</div>
+
+<%# Blocs de contenu : un bloc par liste, masqués par défaut sauf le premier. %>
+<% @lists.each_with_index do |list, index| %>
+  <%# id unique pour chaque bloc afin que tabulation.js puisse le cibler. %>
+  <div id="list-<%= list.id %>" class="tab-content">
+    <div class="list-card">
+
+      <%# Titre de la liste affichée dans la tab. %>
+      <h2><%= list.name %></h2>
+
+      <%# Liste ordonnée des tâches (items) de cette liste. %>
+      <ul class="task-list">
+        <% list.items.each_with_index do |item, i| %>
+          <li>
+            <%# Pastille numérotée indiquant l'ordre de la tâche. %>
+            <span class="task-number"><%= i + 1 %></span>
+            <%# Titre de la tâche. %>
+            <%= item.name %>
+          </li>
+        <% end %>
+      </ul>
+
+    </div>
+  </div>
+<% end %>

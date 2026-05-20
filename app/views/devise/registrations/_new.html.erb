@@ -1,0 +1,28 @@
+<%# _new.html.erb (registrations) %>
+<%# Partial du formulaire d'inscription Devise, rendu dans la modale Sign Up. %>
+<%# Ce partial utilise la variable `resource` et `resource_name` rendues accessibles %>
+<%# via les helpers définis dans ApplicationController. %>
+
+<%# Formulaire d'inscription Devise pour la ressource User. %>
+<%= form_for(resource, as: resource_name,
+             url: registration_path(resource_name),
+             html: { id: "signup-form" }) do |f| %>
+
+  <%# Champ e-mail pour l'inscription. %>
+  <%= f.label :email, "Adresse e-mail" %>
+  <%= f.email_field :email, autofocus: true, autocomplete: "email",
+                    placeholder: "votre@email.com" %>
+
+  <%# Champ mot de passe pour l'inscription. %>
+  <%= f.label :password, "Mot de passe (6 caractères min.)" %>
+  <%= f.password_field :password, autocomplete: "new-password",
+                       placeholder: "••••••••" %>
+
+  <%# Champ de confirmation du mot de passe. %>
+  <%= f.label :password_confirmation, "Confirmer le mot de passe" %>
+  <%= f.password_field :password_confirmation, autocomplete: "new-password",
+                       placeholder: "••••••••" %>
+
+  <%# Bouton de soumission du formulaire d'inscription. %>
+  <%= f.submit "S'inscrire" %>
+<% end %>
